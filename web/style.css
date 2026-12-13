@@ -1,0 +1,176 @@
+/* ===== Paleta Matrix neón ===== */
+:root, [data-bs-theme="dark"] {
+  --fondo: #000a03;
+  --fondo-alt: rgba(0, 24, 10, .78);
+  --tinta: #c8ffd9;
+  --neon: #00ff66;
+  --neon-suave: #00b34a;
+  --acento: #00e5ff;
+  --btn-bg: #00ff66;
+  --btn-fg: #00140a;
+  --brillo: 0 0 8px rgba(0, 255, 102, .7), 0 0 22px rgba(0, 255, 102, .35);
+  --bs-body-bg: #000a03;
+  --bs-body-color: #c8ffd9;
+  --bs-border-color: #0b5a2b;
+  --bs-secondary-bg: #02180b;
+  --bs-tertiary-bg: #02180b;
+  --bs-emphasis-color: #eafff1;
+  --fuente-titulo: "Orbitron", system-ui, sans-serif;
+  --fuente-texto: "Share Tech Mono", ui-monospace, Consolas, monospace;
+}
+/* Variante clara: sigue siendo legible para quien no quiera fondo negro */
+[data-bs-theme="light"] {
+  --fondo: #eafff1;
+  --fondo-alt: #d3f5df;
+  --tinta: #03230f;
+  --neon: #006b2b;
+  --neon-suave: #006b2b;
+  --acento: #005f73;
+  --btn-bg: #006b2b;
+  --btn-fg: #ffffff;
+  --brillo: none;
+  --bs-body-bg: #eafff1;
+  --bs-body-color: #03230f;
+  --bs-border-color: #8fd3a8;
+  --bs-secondary-bg: #d3f5df;
+  --bs-tertiary-bg: #d3f5df;
+  --bs-emphasis-color: #00140a;
+}
+[data-bs-theme="light"] #lluvia { display: none; }
+ 
+html { scroll-behavior: smooth; scroll-padding-top: 80px; font-size: 100%; }
+html[data-tam="1"] { font-size: 112.5%; }
+html[data-tam="2"] { font-size: 125%; }
+html[data-tam="-1"] { font-size: 90%; }
+ 
+body { font-family: var(--fuente-texto); background: var(--fondo); color: var(--tinta); line-height: 1.7;
+  transition: background-color .4s ease, color .4s ease; }
+h1, h2, h3, h4, .brand { font-family: var(--fuente-titulo); letter-spacing: .02em; color: var(--bs-emphasis-color); }
+p { max-width: 65ch; }
+code { color: var(--acento); }
+ 
+#lluvia { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .3; pointer-events: none; }
+header, main, footer { position: relative; z-index: 1; }
+ 
+/* ===== Accesibilidad ===== */
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 2000; background: var(--btn-bg); color: var(--btn-fg);
+  padding: .6rem 1rem; border-radius: .2rem; transition: top .2s ease; }
+.skip-link:focus { top: 1rem; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+ 
+/* ===== Botones ===== */
+.btn { font-family: var(--fuente-titulo); font-size: .85rem; letter-spacing: .06em; border-radius: .2rem;
+  transition: background-color .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { --bs-btn-bg: var(--btn-bg); --bs-btn-border-color: var(--btn-bg); --bs-btn-color: var(--btn-fg);
+  --bs-btn-hover-bg: var(--acento); --bs-btn-hover-border-color: var(--acento); --bs-btn-hover-color: #00140a;
+  --bs-btn-active-bg: var(--acento); --bs-btn-active-color: #00140a; }
+.btn-primary:hover { box-shadow: 0 0 18px var(--acento); }
+.btn-outline-primary { --bs-btn-color: var(--neon); --bs-btn-border-color: var(--neon);
+  --bs-btn-hover-bg: var(--neon); --bs-btn-hover-border-color: var(--neon); --bs-btn-hover-color: var(--btn-fg);
+  --bs-btn-active-bg: var(--neon); --bs-btn-active-color: var(--btn-fg); }
+.btn-outline-primary:hover { box-shadow: var(--brillo); }
+.btn-outline-secondary { --bs-btn-color: var(--tinta); --bs-btn-border-color: var(--neon-suave);
+  --bs-btn-hover-bg: var(--neon-suave); --bs-btn-hover-border-color: var(--neon-suave); --bs-btn-hover-color: #fff; }
+.form-check-input:checked { background-color: var(--btn-bg); border-color: var(--btn-bg); }
+ 
+/* ===== Navegación ===== */
+.site-nav { background: color-mix(in srgb, var(--fondo) 85%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--neon-suave); }
+.brand { font-weight: 900; font-size: 1.25rem; color: var(--neon); text-shadow: var(--brillo); }
+.brand-dot { color: var(--acento); }
+.nav-link { position: relative; color: var(--tinta); transition: color .3s ease, text-shadow .3s ease; }
+.nav-link::after { content: ""; position: absolute; left: .5rem; right: .5rem; bottom: .2rem; height: 2px;
+  background: var(--neon); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.nav-link:hover, .nav-link:focus-visible { color: var(--neon); text-shadow: var(--brillo); }
+.nav-link:hover::after { transform: scaleX(1); }
+.settings-panel { min-width: 15rem; border: 1px solid var(--neon-suave); }
+.navbar-toggler { border-color: var(--neon-suave); }
+[data-bs-theme="dark"] .navbar-toggler-icon { filter: invert(1) sepia(1) saturate(6) hue-rotate(90deg); }
+ 
+/* ===== Secciones ===== */
+.py-6 { padding-block: 5rem; }
+.alt-bg { background: var(--fondo-alt); border-block: 1px solid var(--neon-suave); transition: background-color .4s ease; }
+.section-title { font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--neon); text-shadow: var(--brillo); }
+.section-sub { opacity: .9; margin-bottom: 2.5rem; }
+ 
+/* ===== Hero ===== */
+.hero { min-height: 100vh; padding-top: 6rem; position: relative; overflow: hidden; }
+.hero h1 { font-weight: 900; line-height: 1.1; font-size: clamp(2rem, 5.5vw, 3.6rem); text-shadow: var(--brillo); }
+.hero-kicker { color: var(--acento); }
+.shape { position: absolute; border-radius: 50%; opacity: .18; }
+.shape-a { width: 22rem; height: 22rem; background: radial-gradient(circle, var(--neon), transparent 70%); top: -6rem; right: -5rem; }
+.shape-b { width: 16rem; height: 16rem; background: radial-gradient(circle, var(--acento), transparent 70%); bottom: 2rem; left: -4rem; }
+ 
+.code-card { position: relative; overflow: hidden; background: #000a03; color: #7dffb2; border: 1px solid var(--neon);
+  border-radius: .4rem; padding: 1.25rem 1.5rem; box-shadow: var(--brillo); transition: transform .4s ease, box-shadow .4s ease; }
+.code-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 0 30px rgba(0, 255, 102, .6); }
+.code-card pre { margin: 0; color: inherit; font-family: var(--fuente-texto); }
+.code-dots i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; background: var(--neon); opacity: .8; }
+.code-dots i:nth-child(2) { background: var(--acento); }
+.code-dots i:nth-child(3) { background: #7dffb2; }
+ 
+/* ===== Tarjetas ===== */
+.project { background: color-mix(in srgb, var(--fondo) 80%, transparent); border: 1px solid var(--neon-suave); border-radius: .3rem;
+  transition: transform .35s ease, border-color .35s ease, background-color .35s ease, box-shadow .35s ease; }
+.project:hover, .project:focus-within { transform: translateY(-8px); border-color: var(--neon);
+  background: color-mix(in srgb, var(--neon) 12%, var(--fondo)); box-shadow: var(--brillo); }
+.card-title { color: var(--bs-emphasis-color); }
+ 
+.accordion { --bs-accordion-bg: transparent; --bs-accordion-border-color: var(--neon-suave);
+  --bs-accordion-btn-bg: transparent; --bs-accordion-active-bg: color-mix(in srgb, var(--neon) 14%, transparent);
+  --bs-accordion-active-color: var(--neon); --bs-accordion-btn-color: var(--tinta); --bs-accordion-color: var(--tinta);
+  --bs-accordion-btn-focus-box-shadow: none; }
+.accordion-button { font-family: var(--fuente-titulo); font-size: .95rem; transition: background-color .3s ease, color .3s ease; }
+[data-bs-theme="dark"] .accordion-button::after { filter: invert(1) sepia(1) saturate(6) hue-rotate(90deg); }
+ 
+.list-group { --bs-list-group-bg: transparent; --bs-list-group-color: var(--tinta); --bs-list-group-border-color: var(--neon-suave); }
+.list-group-item { transition: padding-left .3s ease, background-color .3s ease, color .3s ease; }
+.list-group-item:hover { padding-left: 1.5rem; background: color-mix(in srgb, var(--neon) 12%, transparent); color: var(--neon); }
+ 
+.modal-content, .dropdown-menu { border: 1px solid var(--neon); box-shadow: var(--brillo); }
+#modalTexto { white-space: pre-line; }
+footer { background: var(--fondo-alt); border-top: 1px solid var(--neon-suave); }
+ 
+/* =====================================================
+   ANIMACIONES CSS
+   ===================================================== */
+ 
+/* 1. Entrada del texto del hero */
+@keyframes subir { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.anim-up { animation: subir .8s cubic-bezier(.2, .7, .2, 1) both; }
+.d1 { animation-delay: .1s; } .d2 { animation-delay: .25s; } .d3 { animation-delay: .4s; } .d4 { animation-delay: .55s; }
+ 
+
+@keyframes flotar { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-18px, 24px); } }
+.shape-a { animation: flotar 9s ease-in-out infinite; }
+.shape-b { animation: flotar 12s ease-in-out infinite reverse; }
+ 
+/* 3. Pulso de neón en el botón principal */
+@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(0, 255, 102, .6); } 70%, 100% { box-shadow: 0 0 0 16px rgba(0, 255, 102, 0); } }
+.btn-pulse { animation: pulso 2.2s ease-out infinite; }
+.btn-pulse:hover, .btn-pulse:focus-visible { animation: none; }
+ 
+/* 4. Texto que se escribe + cursor parpadeante */
+@keyframes parpadeo { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes escribir { from { max-width: 0; } to { max-width: 18ch; } }
+.typing-line { display: flex; align-items: center; color: var(--neon); font-size: 1.2rem; }
+.typing-text { display: inline-block; overflow: hidden; white-space: nowrap; max-width: 18ch; animation: escribir 2.6s steps(18) .8s both; }
+.cursor { width: 10px; height: 1.2em; margin-left: 3px; background: var(--neon); animation: parpadeo 1s step-end infinite; }
+ 
+/* 5. Barrido de escáner sobre la terminal */
+@keyframes barrido { 0% { top: -25%; } 100% { top: 120%; } }
+.code-card::after { content: ""; position: absolute; left: 0; right: 0; height: 28%;
+  background: linear-gradient(transparent, rgba(0, 255, 102, .2), transparent); animation: barrido 4s linear infinite; pointer-events: none; }
+ 
+/* 6. Parpadeo de letrero de neón en el logo */
+@keyframes neon { 0%, 18%, 22%, 62%, 66%, 100% { opacity: 1; } 20%, 64% { opacity: .45; } }
+.brand { animation: neon 6s linear infinite; }
+ 
+/* ===== Reducir movimiento (sistema o ajuste del usuario) ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+body.sin-movimiento *, body.sin-movimiento *::before, body.sin-movimiento *::after { animation: none !important; transition: none !important; }
+body.sin-movimiento .typing-text { max-width: none; }

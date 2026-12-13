@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux, servidores y ciberseguridad | Guía básica</title>
+  <meta name="description" content="Guía básica y adaptable sobre qué es Linux, cómo funcionan los servidores y cómo proteger sistemas con buenas prácticas de ciberseguridad.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <canvas id="lluvia" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand brand" href="#inicio">Linux<span class="brand-dot">/</span>Seguro</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#linux">Linux</a></li>
+            <li class="nav-item"><a class="nav-link" href="#servidores">Servidores</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ciberseguridad">Ciberseguridad</a></li>
+            <li class="nav-item dropdown">
+              <button class="btn btn-outline-secondary btn-sm dropdown-toggle ms-lg-2" id="btnAjustes"
+                      data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Ajustes</button>
+              <div class="dropdown-menu dropdown-menu-end p-3 settings-panel" aria-labelledby="btnAjustes">
+                <p class="fw-semibold mb-2">Personaliza tu lectura</p>
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" role="switch" id="swTema">
+                  <label class="form-check-label" for="swTema">Modo neón (oscuro)</label>
+                </div>
+                <div class="mb-3">
+                  <span class="d-block small mb-1" id="lblTam">Tamaño del texto</span>
+                  <div class="btn-group w-100" role="group" aria-labelledby="lblTam">
+                    <button type="button" class="btn btn-outline-primary btn-sm" id="btnMenos" aria-label="Reducir texto">A−</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm" id="btnReset" aria-label="Tamaño normal">A</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm" id="btnMas" aria-label="Aumentar texto">A+</button>
+                  </div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="swMovimiento">
+                  <label class="form-check-label" for="swMovimiento">Reducir animaciones</label>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <section id="inicio" class="hero d-flex align-items-center" aria-labelledby="tituloHero">
+      <span class="shape shape-a" aria-hidden="true"></span>
+      <span class="shape shape-b" aria-hidden="true"></span>
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="hero-kicker anim-up d1">Guía básica para estudiantes de informática</p>
+            <h1 id="tituloHero" class="display-3 anim-up d2">Entiende Linux, los servidores y cómo protegerlos.</h1>
+            <p class="lead anim-up d3">Explicaciones claras sobre el sistema operativo que mueve gran parte de internet, las máquinas que ofrecen servicios en red y las prácticas para mantenerlos seguros.</p>
+            <p class="typing-line anim-up d3" aria-hidden="true"><span class="typing-text">$ sudo apt update</span><span class="cursor"></span></p>
+            <div class="d-flex flex-wrap gap-2 anim-up d4">
+              <a href="#linux" class="btn btn-primary btn-lg btn-pulse">Empezar por Linux</a>
+              <a href="#ciberseguridad" class="btn btn-outline-primary btn-lg">Ir a ciberseguridad</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="code-card anim-up d4" role="img" aria-label="Ejemplo de terminal de Linux mostrando los comandos whoami y uname">
+              <div class="code-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre aria-hidden="true"><code>$ whoami
+mateo
+$ uname -s
+Linux
+$ systemctl status ssh
+● ssh.service - active (running)</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINUX -->
+    <section id="linux" class="py-6" aria-labelledby="tituloLinux">
+      <div class="container">
+        <h2 id="tituloLinux" class="section-title">¿Qué es Linux?</h2>
+        <p class="section-sub">Linux es el núcleo (kernel) de un sistema operativo libre y de código abierto. Se distribuye en versiones llamadas distribuciones, como Ubuntu, Debian o Fedora.</p>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="card project h-100"><div class="card-body">
+              <h3 class="h5 card-title">Por qué se usa</h3>
+              <p class="card-text">Es estable, gratuito, personalizable y funciona en servidores, celulares Android, routers y supercomputadoras.</p>
+              <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Distribuciones comunes" data-texto="Ubuntu: fácil de usar, muy popular en servidores.&#10;Debian: estable y base de muchas otras distribuciones.&#10;Fedora: incluye tecnologías recientes.&#10;Kali Linux: pensada para pruebas de seguridad.">Ver distribuciones</button>
+            </div></article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card project h-100"><div class="card-body">
+              <h3 class="h5 card-title">Comandos básicos</h3>
+              <p class="card-text">La terminal permite controlar el sistema escribiendo órdenes. Es la herramienta principal para administrar servidores.</p>
+              <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Comandos básicos" data-texto="pwd: muestra la carpeta actual.&#10;ls: lista archivos y carpetas.&#10;cd carpeta: entra a una carpeta.&#10;mkdir nombre: crea una carpeta.&#10;cp y mv: copian y mueven archivos.&#10;sudo: ejecuta con permisos de administrador.">Ver comandos</button>
+            </div></article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card project h-100"><div class="card-body">
+              <h3 class="h5 card-title">Usuarios y permisos</h3>
+              <p class="card-text">Cada archivo indica quién puede leerlo, modificarlo o ejecutarlo. Esto limita el daño si una cuenta es comprometida.</p>
+              <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Permisos en Linux" data-texto="r (read): leer.&#10;w (write): escribir o modificar.&#10;x (execute): ejecutar.&#10;Se asignan al propietario, al grupo y a otros.&#10;Ejemplo: chmod 640 archivo.txt&#10;El propietario lee y escribe, el grupo solo lee, otros no acceden.">Ver permisos</button>
+            </div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ 
+    <section id="servidores" class="py-6 alt-bg" aria-labelledby="tituloServ">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <h2 id="tituloServ" class="section-title">Servidores</h2>
+            <p class="section-sub">Un servidor es un equipo o programa que responde a las peticiones de otros equipos (clientes) a través de una red. Linux es el sistema más usado para ellos.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="accordion" id="accServ">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#s1" aria-expanded="true" aria-controls="s1">Servidor web</button></h3>
+                <div id="s1" class="accordion-collapse collapse show" data-bs-parent="#accServ"><div class="accordion-body">Entrega páginas web a los navegadores. Los programas más usados son Apache y Nginx, que escuchan en los puertos 80 (HTTP) y 443 (HTTPS).</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#s2" aria-expanded="false" aria-controls="s2">Acceso remoto con SSH</button></h3>
+                <div id="s2" class="accordion-collapse collapse" data-bs-parent="#accServ"><div class="accordion-body">SSH permite administrar un servidor a distancia con una conexión cifrada (puerto 22). Es más seguro usar llaves SSH en lugar de contraseñas.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#s3" aria-expanded="false" aria-controls="s3">Servidor de archivos y bases de datos</button></h3>
+                <div id="s3" class="accordion-collapse collapse" data-bs-parent="#accServ"><div class="accordion-body">Samba comparte archivos en una red local. MySQL y PostgreSQL almacenan datos para aplicaciones y sitios web.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#s4" aria-expanded="false" aria-controls="s4">Servicios y puertos</button></h3>
+                <div id="s4" class="accordion-collapse collapse" data-bs-parent="#accServ"><div class="accordion-body">Cada servicio escucha en un puerto. Mientras menos servicios y puertos estén abiertos, menor es la superficie de ataque. En Linux se gestionan con <code>systemctl</code>.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+    <section id="ciberseguridad" class="py-6" aria-labelledby="tituloSeg">
+      <div class="container">
+        <h2 id="tituloSeg" class="section-title">Ciberseguridad</h2>
+        <p class="section-sub">Es la práctica de proteger sistemas, redes y datos. Se basa en tres objetivos: confidencialidad, integridad y disponibilidad.</p>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h3 class="h4 mb-3">Amenazas comunes</h3>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item"><strong>Phishing:</strong> mensajes falsos que buscan robar tus datos.</li>
+              <li class="list-group-item"><strong>Malware:</strong> software malicioso, como virus o troyanos.</li>
+              <li class="list-group-item"><strong>Ransomware:</strong> cifra tus archivos y pide un pago para devolverlos.</li>
+              <li class="list-group-item"><strong>Fuerza bruta:</strong> probar muchas contraseñas hasta acertar.</li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <h3 class="h4 mb-3">Buenas prácticas para un servidor</h3>
+            <div class="row g-3">
+              <div class="col-sm-6"><article class="card project h-100"><div class="card-body"><h4 class="h6 card-title">Actualizar</h4><p class="card-text small mb-0">Instala parches con <code>apt upgrade</code> para cerrar vulnerabilidades conocidas.</p></div></article></div>
+              <div class="col-sm-6"><article class="card project h-100"><div class="card-body"><h4 class="h6 card-title">Firewall</h4><p class="card-text small mb-0">Con UFW o iptables, permite solo los puertos necesarios.</p></div></article></div>
+              <div class="col-sm-6"><article class="card project h-100"><div class="card-body"><h4 class="h6 card-title">Claves fuertes y 2FA</h4><p class="card-text small mb-0">Usa contraseñas largas, llaves SSH y verificación en dos pasos.</p></div></article></div>
+              <div class="col-sm-6"><article class="card project h-100"><div class="card-body"><h4 class="h6 card-title">Copias de seguridad</h4><p class="card-text small mb-0">Guarda respaldos fuera del servidor y prueba que se puedan restaurar.</p></div></article></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 text-center small">
+    <p class="mb-0 mx-auto">&copy; <span id="anio"></span> Guía básica de Linux, servidores y ciberseguridad · HTML, CSS y Bootstrap</p>
+  </footer>
+
+  <div class="modal fade" id="modalInfo" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modalTitulo">Detalle</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="modalTexto"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
